@@ -295,9 +295,11 @@ void reset() {
 void setup() {
     Serial.begin(115200);
 
-    //LED on board
+    /*
+    //debug (LED on board ON)
     pinMode(13, OUTPUT);
     digitalWrite(13, HIGH);
+    */
 
     //setup buttons & switches
     pinMode(nextButton, INPUT_PULLUP);
@@ -335,13 +337,14 @@ void setup() {
 }
 
 /*
-//debug
+//debug (LED on board OFF)
     digitalWrite(13, LOW);
     nextButtonFlag = false;
 */
 
 /////////////////////////////////////////////// MAIN CODE ///////////////////////////////////////////////
 //?// Add label for 0, 1, and 2 drink names (key)
+
 void loop() {
     
     if (state == drink_complete && okButtonFlag) {
