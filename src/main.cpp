@@ -341,13 +341,7 @@ void setup() {
 */
 
 /////////////////////////////////////////////// MAIN CODE ///////////////////////////////////////////////
-//!// Add label for 0, 1, and 2 drink names (key)
-
-//!// Conveyor motor runs continuously at the beginning before the reset button is pressed
-//!// Conveyor motor doesn't work when needed
-//!// Reset screen doesn't display
-//!// eStop works but no message... does reset but there is a delay
-
+//?// Add label for 0, 1, and 2 drink names (key)
 void loop() {
     
     if (state == drink_complete && okButtonFlag) {
