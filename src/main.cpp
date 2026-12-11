@@ -96,10 +96,10 @@ void IRAM_ATTR eStop_switch() {
 
 
 // Define Misc. Variables
-const int conveyorSpeed = 200;
-const int pumpSpeed = 200;
+const int conveyorSpeed = 250;
+const int pumpSpeed = 250;
 
-const int pumpDelay = 2000;
+const int pumpDelay = 5000;
 const int oneSyrupDelay = 2000;
 const int twoSyrupDelay = 4000;
 
@@ -119,8 +119,11 @@ void eStopKill() {
     canvas.fillScreen(ST77XX_ORANGE);
     canvas.setCursor(0, 20);
     canvas.println("");
-    canvas.println(" The eStop switch has been pressed.");
-    canvas.println(" Press the OK button to reset.");
+    canvas.println(" The eStop switch");
+    canvas.println(" has been pressed.");
+    canvas.println(" Press the OK button");
+    canvas.print(" to reset.");
+    display.drawRGBBitmap(0,0, canvas.getBuffer(), 240, 135);
 }
 
 bool stopRequested() {
@@ -279,13 +282,19 @@ void reset() {
     canvas.fillScreen(ST77XX_ORANGE);
     canvas.setCursor(0, 20);
     canvas.println("");
-    canvas.print("The system has been reset!");
+    canvas.print(" The system has");
+    canvas.println(" been reset!");
     display.drawRGBBitmap(0,0, canvas.getBuffer(), 240, 135);
     delay(3000);
     canvas.fillScreen(ST77XX_ORANGE);
     canvas.setCursor(0, 20);
     canvas.println("");
-    canvas.println("Welcome!! Please select a drink!");
+    canvas.println(" Welcome!! Please");
+    canvas.println(" select a drink!");
+    canvas.println("");
+    canvas.println(" Press the arrow");
+    canvas.println(" button to cycle");
+    canvas.println(" drink options.");
     display.drawRGBBitmap(0,0, canvas.getBuffer(), 240, 135);
 
 }
@@ -323,6 +332,10 @@ void setup() {
     canvas.println("");
     canvas.println(" Welcome!! Please");
     canvas.println(" select a drink!");
+    canvas.println("");
+    canvas.println(" Press the arrow");
+    canvas.println(" button to cycle");
+    canvas.println(" drink options.");
     display.drawRGBBitmap(0,0, canvas.getBuffer(), 240, 135);
 
     //make sure all motors are off
@@ -343,8 +356,6 @@ void setup() {
 */
 
 /////////////////////////////////////////////// MAIN CODE ///////////////////////////////////////////////
-//?// Add label for 0, 1, and 2 drink names (key)
-
 void loop() {
     
     if (state == drink_complete && okButtonFlag) {
